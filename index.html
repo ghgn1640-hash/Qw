@@ -1,0 +1,90 @@
+# Qw <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>NINJA FREEDOM DASHBOARD</title>
+    <style>
+        :root { --accent: #00ffff; --bg: #111; --card: #222; }
+        body { background: var(--bg); color: #fff; font-family: 'Consolas', monospace; padding: 20px; line-height: 1.6; }
+        .grid { display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
+        
+        /* Sidebar Phân vùng */
+        .sidebar { background: var(--card); padding: 20px; border-radius: 10px; border: 1px solid var(--accent); }
+        .zone-title { color: var(--accent); border-bottom: 1px solid #444; padding-bottom: 5px; margin-top: 20px; }
+        .nav-btn { display: block; width: 100%; padding: 10px; margin: 5px 0; background: #333; color: #fff; border: none; cursor: pointer; text-align: left; }
+        .nav-btn:hover { background: var(--accent); color: #000; }
+
+        /* Vùng hiển thị chính */
+        .content { background: var(--card); padding: 20px; border-radius: 10px; min-height: 500px; }
+        textarea { width: 100%; height: 350px; background: #000; color: #00ff41; border: 1px solid #444; padding: 10px; font-family: monospace; }
+        .copy-all { width: 100%; padding: 15px; background: var(--accent); color: #000; font-weight: bold; border: none; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h1 style="text-align: center;">🥷 NINJA MASTER CONSOLE - FOR THE BROTHERS 🥷</h1>
+
+<div class="grid">
+    <div class="sidebar">
+        <h3 class="zone-title">1. EXECUTORS (Tải nhanh)</h3>
+        <button class="nav-btn" onclick="window.open('https://codex.lol')">🌐 Codex (Android/iOS)</button>
+        <button class="nav-btn" onclick="window.open('https://delta-executor.com')">🌐 Delta (Android)</button>
+        <button class="nav-btn" onclick="window.open('https://fluxusteam.net')">🌐 Fluxus (PC/Mobile)</button>
+
+        <h3 class="zone-title">2. SCRIPT GAME (Free)</h3>
+        <button class="nav-btn" onclick="showScript('bloxfruit')">🍎 Blox Fruit All-in-One</button>
+        <button class="nav-btn" onclick="showScript('pet-sim')">🐾 Pet Sim 99 Auto</button>
+        <button class="nav-btn" onclick="showScript('bedwar')">⚔️ Bedwars Kill Aura</button>
+
+        <h3 class="zone-title">3. TIỆN ÍCH NINJA</h3>
+        <button class="nav-btn" onclick="showScript('anti-afk')">🛡️ Anti-AFK (Treo máy)</button>
+        <button class="nav-btn" onclick="showScript('fps-boost')">⚡ FPS Boost (Giảm Lag)</button>
+    </div>
+
+    <div class="content">
+        <h2 id="display-title">Chọn một phân vùng để lấy mã...</h2>
+        <p id="display-desc">Mã ở đây luôn là MIỄN PHÍ và KHÔNG CẦN VƯỢT LINK.</p>
+        <textarea id="main-code" readonly placeholder="Mã script sẽ hiện ở đây..."></textarea>
+        <button class="copy-all" onclick="copyCode()">SAO CHÉP TOÀN BỘ MÃ</button>
+    </div>
+</div>
+
+<script>
+    // KHO DỮ LIỆU TỔNG HỢP CỦA NINJA
+    const scripts = {
+        'bloxfruit': {
+            title: 'Blox Fruit Hub (Miễn phí)',
+            code: '-- [NINJA HUB] BLOX FRUIT FREE SCRIPT\nloadstring(game:HttpGet("https://raw.githubusercontent.com/RealScripts/Example/main/script.lua"))()'
+        },
+        'pet-sim': {
+            title: 'Pet Sim 99 Auto Farm',
+            code: '-- [NINJA HUB] PET SIM 99\nprint("Đang khởi tạo Auto Farm cho anh em...")'
+        },
+        'anti-afk': {
+            title: 'Anti-AFK System (Chống bị văng game)',
+            code: '-- [NINJA HUB] ANTI-AFK\nlocal vu = game:GetService("VirtualUser")\ngame:GetService("Players").LocalPlayer.Idled:Connect(function()\n   vu:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)\n   wait(1)\n   vu:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)\nend)'
+        },
+        'fps-boost': {
+            title: 'FPS Booster (Tăng tốc cho máy yếu)',
+            code: '-- [NINJA HUB] FPS BOOST\nsettings().Rendering.QualityLevel = 1\nprint("Đã tối ưu đồ họa!")'
+        }
+    };
+
+    function showScript(id) {
+        const data = scripts[id];
+        if(data) {
+            document.getElementById('display-title').innerText = data.title;
+            document.getElementById('main-code').value = data.code;
+        }
+    }
+
+    function copyCode() {
+        const copyText = document.getElementById("main-code");
+        copyText.select();
+        document.execCommand("copy");
+        alert("Đã sao chép! Dán vào Executor và chạy thôi Ninja!");
+    }
+</script>
+
+</body>
+</html>
